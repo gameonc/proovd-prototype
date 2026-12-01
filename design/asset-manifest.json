@@ -1,5 +1,5 @@
 {
-  "version": "1.1-candidate",
+  "version": "1.2-candidate",
   "date": "2026-12-02",
   "direction": "The Athlete's Archive",
   "canonical_standard": "https://github.com/gameonc/LacVault/blob/main/06-Content/CLD%20Design%20Bible.md",
@@ -46,7 +46,7 @@
       "name": "Record study",
       "source": "Original HTML/CSS typography and draft copy created in this design session",
       "kind": "illustrative layout",
-      "status": "DEMO-001 only; evidence/ownership remain explicitly unestablished"
+      "status": "DEMO-001; one whole item; concept only; ownership-token field is a pilot feature; no real deposit or minted token."
     },
     {
       "name": "Social share card",
@@ -57,10 +57,11 @@
         630
       ],
       "output": "home/og.jpg",
-      "status": "Candidate export. Concept label retained. Replaces the legacy serif-name share image on this draft branch; public change requires release.",
-      "output_sha256": "ecfe0295cac94f5dafbe99cc17390befc6c0952b52e11253027ec05ded76e0da"
+      "status": "Candidate export with Carry its story headline, one-item/one-token descriptor and pilot/concept labels. Public change requires release.",
+      "output_sha256": "31e57c74e8c447b5f2f955674640015adeed7e4e5217bfc91eb0762e7174760e"
     }
   ],
   "external_reference_assets": "Linked and described in the Bible; no competitor photographs or page designs copied into this implementation",
-  "release_status": "DRAFT; existing prototype review branch; no production deploy"
+  "release_status": "DRAFT; existing prototype review branch; no production deploy",
+  "positioning": "Founder target: one whole item / one token; phone wallet, supported vaulted transfer, physical redemption and player provenance. Planned services, not established live capabilities."
 }

@@ -99,17 +99,17 @@
     ]
   },
   "page_errors": [],
-  "source_sha256": "e0f7e49e63156c24e8d5c44338847bdb8d3b8b9929e4953655fad9c5455483be",
+  "source_sha256": "3b504300ede32b8dcc05c1ce3d83c1cb3ac292181ff850de337ea17ce08f1d8f",
   "date": "2026-12-02",
-  "version": "1.1-candidate",
-  "release_status": "DRAFT; no production deployment",
+  "version": "1.2-candidate",
+  "release_status": "DRAFT; copy alignment only; no production deployment",
   "manual_review": {
-    "scope": "Desktop/mobile homepage, dialog, tablet application board and PDF",
+    "scope": "Revised homepage and application copy at mobile and desktop",
     "changes": [
-      "Reduced mobile decorative record panel",
-      "Replaced legacy social-share graphic",
-      "Fixed application-card clipping and narrow insert overflow"
+      "Whole-item tokenized ownership and provenance positioning",
+      "Planned phone wallet, vaulted transfer and physical redemption explained",
+      "Public tap remains read-only; pilot and concept status retained"
     ],
-    "limits": "Complete accessibility conformance and production field performance remain unmeasured"
+    "limits": "Full accessibility conformance, real-device coverage, field performance and token/custody/transaction functionality untested"
   }
 }

@@ -2,14 +2,14 @@ job_id: CLD-CREATIVE-YYYYMMDD-###
 brand: PROOVD
 artifact: homepage-and-record-specimen
 audience: prospective-collector
-user_goal: understand-the-item-story-and-record
+user_goal: understand-whole-item-token-ownership-and-story
 business_goal: qualified-early-interest
-launch_state: demonstration
+launch_state: pilot-in-development
 
 source_of_truth:
-  design_bible: "06-Content/CLD Design Bible.md@1.1-candidate"
+  design_bible: "06-Content/CLD Design Bible.md@1.2-candidate"
   brand_assets: "exact approved or recovered asset references"
-  content: "current source documents"
+  content: "2026-12-02 founder tokenized-memorabilia target and current sources"
   product_behavior: "actual implemented capabilities"
   approved_claims: "specific source and review status"
 
@@ -20,7 +20,9 @@ references:
 
 design:
   brand_profile: the-athletes-archive
-  primary_action: explore-demo
+  primary_action: explore-concept
+  proposition: one-item-one-token
+  headline: own-a-piece-of-the-game-carry-its-story
   display_type: ivypresto-display-400
   body_type: acumin-pro-400-600
   surface: warm-bone-with-selected-ink-sections
@@ -48,6 +50,7 @@ acceptance:
   - copy-matches-current-capabilities
   - linked-O-identity-preserved
   - concepts-are-labeled
+  - planned-wallet-transfer-and-redemption-are-distinguished-from-live-capabilities
   - controls-and-navigation-work
   - responsive-and-accessibility-checks-recorded
   - font-loading-and-fallback-results-recorded

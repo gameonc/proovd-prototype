@@ -1,3 +1,5 @@
+> Historical audit of candidate v1.1. Candidate v1.2 changes the copy to the founder's whole-item tokenized ownership target. Its fresh `validation.json`, `board-validation.json`, and `share-and-token-validation.json` cover that exact revision. The original v1.1 source and receipts remain in commit `db038391c06edf291759f492bcb2d22235af808b`.
+
 # PROOVD design audit — 2026-12-02
 
 ## Verdict
@@ -25,10 +27,10 @@ Keep the art direction. The initial package had a strong homepage opening and a 
 
 | Area | Completed result | Durable receipt |
 |---|---|---|
-| Homepage | All 12 named layout/behavior checks passed; four Adobe faces loaded; zero page errors; zero automated axe violations at 1440 and 390 px | [validation.json](validation.json) |
-| Application board | Six widths: 320, 390, 768, 900, 1024 and 1440 px, each with Adobe fonts and blocked-font fallback; no artwork text clipping, tested element collisions or page overflow. The 390 px text-spacing override passed | [board-validation.json](board-validation.json) |
-| Final record-card color | The only post-matrix change was #171813 to #000 behind the supplied black-backed logo. Reversing that declaration reconstructs the tested source hash. A fresh 768 px check with all four Adobe faces loaded also passed | [board-validation.json](board-validation.json) |
-| Social share and font reuse | Exported 1200 × 630 with four loaded Adobe faces. PROOVD uses Adobe after loading and Georgia on failure; Freight retains its own font-family and inverse colors | [share-and-token-validation.json](share-and-token-validation.json) |
+| Homepage | All 12 named layout/behavior checks passed; four Adobe faces loaded; zero page errors; zero automated axe violations at 1440 and 390 px | [validation.json](https://github.com/gameonc/proovd-prototype/blob/db038391c06edf291759f492bcb2d22235af808b/design/validation.json) |
+| Application board | Six widths: 320, 390, 768, 900, 1024 and 1440 px, each with Adobe fonts and blocked-font fallback; no artwork text clipping, tested element collisions or page overflow. The 390 px text-spacing override passed | [board-validation.json](https://github.com/gameonc/proovd-prototype/blob/db038391c06edf291759f492bcb2d22235af808b/design/board-validation.json) |
+| Final record-card color | The only post-matrix change was #171813 to #000 behind the supplied black-backed logo. Reversing that declaration reconstructs the tested source hash. A fresh 768 px check with all four Adobe faces loaded also passed | [board-validation.json](https://github.com/gameonc/proovd-prototype/blob/db038391c06edf291759f492bcb2d22235af808b/design/board-validation.json) |
+| Social share and font reuse | Exported 1200 × 630 with four loaded Adobe faces. PROOVD uses Adobe after loading and Georgia on failure; Freight retains its own font-family and inverse colors | [share-and-token-validation.json](https://github.com/gameonc/proovd-prototype/blob/db038391c06edf291759f492bcb2d22235af808b/design/share-and-token-validation.json) |
 
 The original matrix inspected page width but missed overflow hidden inside artwork. The revised checks inspect text ranges and relevant element intersections within the actual canvases. This is targeted evidence, not a claim that every possible content length or assistive technology has been tested.
 

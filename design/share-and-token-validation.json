@@ -31,8 +31,8 @@
   "share_canvas": {
     "width": 1200,
     "height": 630,
-    "bytes": 142499,
-    "sha256": "ecfe0295cac94f5dafbe99cc17390befc6c0952b52e11253027ec05ded76e0da"
+    "bytes": 141019,
+    "sha256": "31e57c74e8c447b5f2f955674640015adeed7e4e5217bfc91eb0762e7174760e"
   },
   "font_recipe_loaded": {
     "proovd": "ivypresto-display, Georgia, serif",
@@ -45,8 +45,9 @@
     "proovd": "Georgia, \"Times New Roman\", serif",
     "freight": "\"Archivo Black\", \"Arial Black\", Arial, sans-serif"
   },
+  "version": "1.2-candidate",
   "source_sha256": {
-    "site/design/share-card.html": "68bf8bc5bd056bb749e0b2ac886805209d8981315ad4af0189f424774c49544a",
+    "site/design/share-card.html": "fb6a0b54ba3dc4335bd0bde520e9a8784e8cce02eb1f4bbab42a83a4600c196b",
     "site/design/cld-tokens.css": "09a446adbea72ee317656467119798a6a45af19024ebce84b5f06b607016cec5",
     "site/design/proovd-fonts.js": "b58c35eea0fe21dbf5c11220e37820e7e3b2d444036a5c5338c9c9cd753fb314"
   }

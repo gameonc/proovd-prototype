@@ -7,7 +7,7 @@ business_goal: qualified-early-interest
 launch_state: demonstration
 
 source_of_truth:
-  design_bible: "06-Content/CLD Design Bible.md@1.0-candidate"
+  design_bible: "06-Content/CLD Design Bible.md@1.1-candidate"
   brand_assets: "exact approved or recovered asset references"
   content: "current source documents"
   product_behavior: "actual implemented capabilities"

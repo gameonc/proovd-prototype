@@ -1,12 +1,13 @@
-/* CLD Design Bible 1.0-candidate. Canonical: gameonc/LacVault/06-Content/CLD Design Bible.md */
+/* CLD Design Bible 1.1-candidate. Canonical: gameonc/LacVault/06-Content/CLD Design Bible.md */
 :root,
 [data-brand="proovd"] {
-  --font-display: "ivypresto-display", Georgia, "Times New Roman", serif;
-  --font-body: "acumin-pro", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
   --font-numeric: ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   --surface: #f2f1ec;
   --surface-raised: #faf9f5;
+  --surface-subtle: #e8e5dc;
   --surface-inverse: #090a08;
   --text: #090a08;
   --text-secondary: #66665e;
@@ -38,6 +39,11 @@
   --duration-feedback: 160ms;
 }
 
+[data-brand="proovd"][data-fonts="ready"] {
+  --font-display: "ivypresto-display", Georgia, serif;
+  --font-body: "acumin-pro", Arial, sans-serif;
+}
+
 .surface-inverse {
   --surface: var(--surface-inverse);
   --text: var(--text-inverse);
@@ -58,6 +64,7 @@
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
+  font-synthesis: none;
 }
 
 .cld-container {
@@ -142,6 +149,7 @@
   --font-body: "Inter", Arial, sans-serif;
   --surface: #0b0f14;
   --surface-raised: #151b22;
+  --surface-subtle: #151b22;
   --surface-inverse: #151b22;
   --text-inverse: #f4f1ea;
   --text-inverse-secondary: #9aa6b2;

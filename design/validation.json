@@ -99,16 +99,17 @@
     ]
   },
   "page_errors": [],
-  "source_sha256": "fc99b446471257c673bbfd7af1252cfc37a7ca6feef76071a2e09a53c87ebc24",
+  "source_sha256": "e0f7e49e63156c24e8d5c44338847bdb8d3b8b9929e4953655fad9c5455483be",
   "date": "2026-12-02",
-  "timezone": "Asia/Jakarta",
+  "version": "1.1-candidate",
+  "release_status": "DRAFT; no production deployment",
   "manual_review": {
-    "scope": "Desktop/mobile homepage, both record-dialog layouts, application board",
-    "fixes": [
-      "Added reliable dark backing to the desktop concept caption",
-      "Strengthened the mobile image scrim where the small gold eyebrow begins"
+    "scope": "Desktop/mobile homepage, dialog, tablet application board and PDF",
+    "changes": [
+      "Reduced mobile decorative record panel",
+      "Replaced legacy social-share graphic",
+      "Fixed application-card clipping and narrow insert overflow"
     ],
-    "result": "No additional visible blocking issues in inspected renders; not full accessibility conformance"
-  },
-  "release_status": "DRAFT; no production deployment"
+    "limits": "Complete accessibility conformance and production field performance remain unmeasured"
+  }
 }

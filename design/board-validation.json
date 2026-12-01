@@ -1,0 +1,199 @@
+{
+  "board_sha256": "795b2af678ae2b6b37dc03d86e9bc94403007deb6b87058749e5bc3a08020796",
+  "checks": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 900,
+      "scroll": 900,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 900,
+      "scroll": 900,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    }
+  ],
+  "adobe_font_faces": [
+    {
+      "family": "acumin-pro",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "acumin-pro",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "italic",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    }
+  ],
+  "text_spacing_override": {
+    "width": 390,
+    "scroll": 390,
+    "text_clips": [],
+    "campaign_logo_copy_overlap": false,
+    "deck_heading_folio_overlap": false,
+    "story_quote_credit_overlap": false
+  },
+  "blocked-fonts_font_faces": [],
+  "final_board_sha256": "be58531426750e9da78776eceb1f729b965934773c143af38102078689f846ae",
+  "post_test_source_review": {
+    "only_change": ".art.record background #171813 -> #000",
+    "verification": "Replacing exactly that value in the final source reconstructs the source hash used for the complete six-width Adobe/fallback matrix",
+    "geometry_unchanged": true,
+    "scope": "Complete matrix applies to the prior source; final source additionally received the explicit 768 px Adobe check below"
+  },
+  "fully_tested_matrix_source_sha256": "795b2af678ae2b6b37dc03d86e9bc94403007deb6b87058749e5bc3a08020796",
+  "final_source_spot_check": {
+    "source_sha256": "be58531426750e9da78776eceb1f729b965934773c143af38102078689f846ae",
+    "width": 768,
+    "scope": "Single viewport after source-verified background-only correction",
+    "font_faces": [
+      {
+        "family": "acumin-pro",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "acumin-pro",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "ivypresto-display",
+        "weight": "400",
+        "style": "italic",
+        "status": "loaded"
+      },
+      {
+        "family": "ivypresto-display",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "geometry": {
+      "width": 768,
+      "scroll": 768,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false
+    },
+    "record_background": "rgb(0, 0, 0)",
+    "logo_background": "rgb(0, 0, 0)"
+  },
+  "visual_review": "768 px record card visually inspected after the background correction; the supplied black-backed logo now sits on a matching black surface, with no visible patch and no clipped text.",
+  "verification_scope": "Local Chromium static brand board. Tests cover the named layouts, fonts, clipping and intersections; not full accessibility conformance, real-device coverage or production field performance."
+}

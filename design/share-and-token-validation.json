@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "scope": "Fixed social-share canvas and reusable typography/brand recipe",
+  "network_note": "Managed proxy; bundled Chromium internal-CA exception in test context only, as in the original receipt.",
+  "share_fonts": [
+    {
+      "family": "acumin-pro",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "acumin-pro",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "italic",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    }
+  ],
+  "share_canvas": {
+    "width": 1200,
+    "height": 630,
+    "bytes": 141019,
+    "sha256": "31e57c74e8c447b5f2f955674640015adeed7e4e5217bfc91eb0762e7174760e"
+  },
+  "font_recipe_loaded": {
+    "proovd": "ivypresto-display, Georgia, serif",
+    "freight": "\"Archivo Black\", \"Arial Black\", Arial, sans-serif",
+    "freightBackground": "rgb(21, 27, 34)",
+    "freightColor": "rgb(244, 241, 234)"
+  },
+  "font_recipe_failure": {
+    "state": "fallback",
+    "proovd": "Georgia, \"Times New Roman\", serif",
+    "freight": "\"Archivo Black\", \"Arial Black\", Arial, sans-serif"
+  },
+  "version": "1.2-candidate",
+  "source_sha256": {
+    "site/design/share-card.html": "fb6a0b54ba3dc4335bd0bde520e9a8784e8cce02eb1f4bbab42a83a4600c196b",
+    "site/design/cld-tokens.css": "09a446adbea72ee317656467119798a6a45af19024ebce84b5f06b607016cec5",
+    "site/design/proovd-fonts.js": "b58c35eea0fe21dbf5c11220e37820e7e3b2d444036a5c5338c9c9cd753fb314"
+  }
+}

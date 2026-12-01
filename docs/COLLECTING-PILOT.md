@@ -1,87 +1,60 @@
-# PROOVD collecting pilot
-Updated 2026-11-13. State: BUILDING. Decision: test a focused athlete-to-fan pilot.
+# PROOVD collecting demo — whole-item ownership
 
-## Goal
-One real jersey, one athlete story, one understandable collecting experience.
-Public scan -> digital reveal -> story and evidence -> collect -> account/wallet -> checkout -> collection.
-Viewing never grants ownership. The first ten seconds are a design target, not a validated conversion benchmark.
+Updated 2026-12-02 (Asia/Jakarta). **Implemented browser simulation; production pilot remains a PLAN.** The founder's current target is preserved in [the business direction record](https://github.com/gameonc/proovd/blob/195fcea397e83b9ee427411b5c075b2c2d541bb8/00_current/03_tokenized_memorabilia_target_v1.md). This document supersedes the November tag-first shipped-item demo journey. It does not change commercial terms or select a production chain.
 
-## Verified repository state
-index.html includes the holographic card, tilt, flip and QR deep link.
-This branch adds a sample-account checkout gate and separates public QR visits from purchases.
-The existing demo simulates identity checks, evidence, tags, token creation, payments, delivery, resale and ledger events in browser storage. None is production authentication or settlement.
-The sample account is NOT a real embedded wallet or email/Google sign-in.
-Existing imagery and story text must be checked against the actual item before a real listing.
+## Purpose and scope
 
-## Work ownership
-Claude: preserve and polish reveal, card, front/back layout, mobile presentation and reduced-motion behavior.
-Codex: claim and wallet state, transaction/ownership rules, integration checks and deployment.
-Founder: actual jersey, identifying photos, accurate story and athlete authorization; prospective athlete and collector introductions.
-Use separate branches. Exchange commit/PR links. Do not overwrite the whole index.html from an old snapshot.
+Make the intended collecting experience understandable with one illustrative item. One whole jersey corresponds to one sample ownership token. The collector can hold or transfer that token while the jersey remains vaulted, or request physical delivery. The public story survives redemption.
 
-## This branch
-- Public QR visits no longer fabricate purchase, payout or ownership transfer.
-- QR reveal identifies a sample record instead of declaring authenticity.
-- Demo account step precedes simulated checkout; no credentials collected.
-- Payment, delivery-scan and resale handlers reject duplicate or ineligible actions.
-- Resale/authentication copy removes universal royalty and counterfeit guarantees.
-- Browser storage version bumped so old QR-generated ownership does not survive.
+The existing `index.html` remains the demo entry point. It is a complete static page; no second app, database, wallet provider or payment integration was created. All actions are labeled **Demo · simulated**. The demo collects no email, card details, private key, delivery address or real signature. A prepared fixture represents completed intake and vault admission; it is not evidence that a real item passed inspection.
 
-## Next implementation milestones
-- [ ] Real embedded wallet integration using an evaluated provider; email/social auth, session recovery, existing wallet handling and server-side ownership checks.
-- [ ] Show provider failures and retry states; successful login is not a successful purchase.
-- [ ] Choose explicit custody and shipping model. Physical delivery and token transfer are separate events.
-- [ ] Server-side purchase confirmation and idempotent settlement; no browser state as authority.
-- [ ] Authorized claim independent of public tag URL; never encode a claim secret in public QR.
-- [ ] Evidence capture, attachment process, tag validation and replay/tamper handling.
-- [ ] Real asset storage and on-chain integration after selecting network and ownership terms.
-- [ ] Supported resale checks and settlement; no promise of royalties on external transfers.
-- [ ] Record a short backup walkthrough before spending time on AR.
-- [ ] Check current landing/deck/checkout economics for consistency; sample splits are illustrative.
+## Simple journey
 
-## Acceptance checks
-- Opening or repeatedly scanning #r/PRV-0001 never purchases, transfers or credits athlete earnings.
-- Public visitors can view the story without authentication.
-- Collecting requires account/auth and a separate deliberate purchase/claim action.
-- No real payment, wallet or authentication is implied by simulated actions.
-- Retry/reload does not duplicate charges, transfers or payouts.
-- Mobile layout, keyboard access, reduced motion, persistence and reset tested.
-- Public record alone does not entitle a visitor to list or sell an item.
-- Real release requires backend authorization tests, payment webhook tests and physical-delivery rules.
+1. **Discover:** see one sample jersey and open its public story.
+2. **Collect:** create a sample account, review the illustrative $750 amount and simulate collection. That amount is not an approved pilot price or a live offer.
+3. **Collection:** see the sample token holder separately from physical custody. The token is in the demo wallet; the jersey stays in the demo vault.
+4. **Transfer:** invite the other sample collector, preview their wallet and accept. The current holder is unchanged while acceptance is pending. Physical custody does not change.
+5. **Redeem:** request delivery, lock transfer, preview the vault seal review, retire the sample token, then dispatch and complete delivery. A mismatch pauses release. Cancellation is available before retirement.
+6. **Read the story:** public story, item details and custody remain visible after redemption. A tap or URL never grants ownership.
 
-## Research and implications
-- NextView: focus investor demos on one or two memorable moments; skip routine signup and keep a backup.
-  https://nextview.vc/blog/5-common-mistakes-founders-make-when-giving-demos-to-investors/
-- Mugler/Arianee: sewn-in QR opens a passport; a separate identification code claims it and creates a wallet. Scanning and claiming are distinct.
-  https://www.arianee.com/en/case-studies/mugler
-- Privy: email/social/passkey embedded-wallet capabilities exist. Provider selection, costs and integration are still pending.
-  https://www.privy.io/user-wallets
-- Courtyard: vaulted physical collectibles support digital trading; this is not proof that shipped memorabilia can change hands by token alone.
-  https://www.nea.com/blog/courtyard-creating-a-world-of-connected-collectibles
-  https://drops.courtyard.io/about
-- Courtyard advertises zero P2P marketplace fees; PROOVD fees need a distinct value proposition.
-  https://help.courtyard.io/en/articles/11955240-a-guide-to-the-courtyard-marketplace
-- ERC-2981 communicates royalty information; payments are voluntary under the standard.
-  https://eips.ethereum.org/EIPS/eip-2981
-- NXP secure NFC/tamper hardware supports tag authentication, not independent proof of game use.
-  https://www.nxp.com/docs/en/application-note/AN12196.pdf
+The showcase tap opens the retained flip-card reveal. Direct `#r/DEMO-001` and legacy `#r/PRV-0001` links open the record directly. Production NFC should open the story promptly with any card reveal optional; no two-second NFC performance result is claimed by this demo.
 
-## Pilot validation (proposed, not achieved)
-Recruit three athletes with actual available items and test priced offers with ten relevant collectors.
-Measure purchase commitments, trust objections, fulfillment cost and contribution margin.
-Do not count compliments, animations or prototype completion as customer demand.
-Defer 3D/AR and a standalone B2B wallet-as-a-service product.
+The optional **Behind the item** view explains player identity and permissions, continuous signing evidence, shipment, inspection, tag installation, vault admission and separate release approval. Its intake hold demonstrates the no-PASS/no-token rule. Sample staff identities are explanatory fixtures, not real access control.
 
-## Deployment note
-The custom domain has been served by cloudflare/worker.mjs containing an embedded copy of demo HTML.
-Changing index.html alone does not establish that demo.getproovd.com changed.
-Before deployment, fetch the latest Worker, preserve the homepage and regenerate only the demo payload from the reviewed HTML. Verify the deployed revision and HTTPS mobile flow.
-This branch is not a production deployment.
+## State and failure behavior
 
-## Paste to Claude
-Continue the holographic reveal and mobile polish in gameonc/proovd-prototype.
-Review Codex branch codex/collecting-flow-foundation and this document before editing.
-Keep public QR viewing separate from authorized claims: scanning must never purchase or transfer the jersey.
-Preserve the demo-account gate and simulation labels. Real wallet/auth/payment integration is still pending.
-Use a separate branch and return your PR/commit; do not replace index.html from an older copy.
-Prioritize reveal -> story/evidence -> collect -> collection. Defer AR.
+The demo tracks intake, physical custody, payment, token, current holder, pending transfer and redemption independently. It uses versioned browser storage (`proovd-demo-v5-vaulted`) with a fresh session generation on restart. Legacy shipped-item state is not imported.
+
+- A failed payment creates no ownership or token. Pending payment survives refresh and requires explicit simulation resume.
+- A pending invitation locks the sample token; only the named recipient can accept in the sample role flow. Cancellation restores the sending holder.
+- A redemption request prevents transfer immediately. Seal mismatch retains the lock and custody. Retirement precedes dispatch. Delivery never reactivates the token.
+- Public navigation does not change these business fields.
+- Every persisted UI write checks for a newer domain revision or restarted generation. Modal close refreshes stale state. This prevents the reproduced stale-tab ownership overwrite and reset resurrection.
+- Browser storage is best-effort, user-editable and not transactional across simultaneous processes. These checks are interaction safeguards, not a substitute for server authorization, database transactions or durable provider reconciliation.
+- Storage failure leaves the demo usable in memory and displays the persistence limitation.
+
+The local activity log uses plain demo events and timestamps. It invents no transaction hash, block height, athlete quote, attestation, insurance policy or tracking number. Repeated unsupported actions are rejected instead of duplicating ownership effects.
+
+## Design application
+
+Reuse the published Adobe project `oqu7htv`: IvyPresto Display regular/italic and Acumin Pro regular/semibold. A FontFaceSet gate promotes the Adobe families only after the required faces load; Georgia and system sans remain the fallback. The stylesheet itself can still block initial paint; no instant-font fallback or field performance guarantee is claimed.
+
+The linked-ring original PNG and original concept locker image are embedded unchanged; CSS crops the art to its context. All imagery is labeled illustrative and never used as proof of a real item. Ink/bone, restrained gold, readable material facts, one clear next action and a brief optional foil-card moment carry the existing design standard into the application. The card uses native dialog focus handling and a keyboard-operable flip; reduced motion removes transitions and tilt.
+
+Authoritative visual rules remain [design/README.md](../design/README.md) and the shared CLD Design Bible. The demo adds an application example, not a separate identity or new font project.
+
+## Verification
+
+- `node tests/state-transitions.cjs`: dependency-free transition tests for account/payment/intake gates, owner/recipient rules, duplicate rejection, persistence validation, redemption cancellation/holds, retirement before shipment and no mutation on failure.
+- `node tests/collecting.cjs`: Playwright browser regressions across 320, 390, 768 and 1440 px. Requires the existing Playwright runtime; `CHROMIUM_PATH` may select an installed browser. External requests are blocked in this reproducible fallback-font run. Includes full collecting/redemption flow and the two-tab/reset regressions.
+- `design/demo-validation.json`: source-matched independent full-flow, loaded/blocked Adobe, keyboard, automated accessibility, overflow and final visual checks. Scopes and exact hashes are recorded, including the final SVG/crop-only follow-up.
+
+These checks do not exercise a payment processor, embedded wallet, token network, physical NFC tag, real vault or carrier. Automated accessibility results are scoped, not full conformance certification.
+
+## Routing and production boundary
+
+The current `cloudflare/worker.mjs` fetches GitHub Pages HTML: the homepage maps to `home/index.html`; `demo.getproovd.com` and the supported main-domain demo paths map to `index.html`. It does not contain an embedded copy of the demo. Changes are prepared on the existing design branch and PR; draft commits are not a claim of live-domain publication.
+
+The real app remains in `gameonc/proovd-engineering/10_landing_page`. Its existing pilot/lifecycle work is being reconciled into [PR48](https://github.com/gameonc/proovd-engineering/pull/48), retaining [PR47](https://github.com/gameonc/proovd-engineering/pull/47) history. Production must bind player evidence, intake PASS, vault custody, verified payment and actual token confirmation before presenting completed ownership. Contract-enforced transfer/redemption behavior, wallet recovery, authenticated tag layout, custody agreements and real end-to-end proof remain release gates.
+
+The pilot target stays 3–5 actual jerseys and ten test participants. A simple interface is the learning surface; paid demand, accountable custody and reconciled physical fulfillment are the business proof.

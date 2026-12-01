@@ -1,0 +1,151 @@
+{
+  "board_sha256": "28abadad196dbfc16475886da89e5a12c698c542748be0b77c7952d896eee118",
+  "checks": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 900,
+      "scroll": 900,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "adobe"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 900,
+      "scroll": 900,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "text_clips": [],
+      "campaign_logo_copy_overlap": false,
+      "deck_heading_folio_overlap": false,
+      "story_quote_credit_overlap": false,
+      "mode": "blocked-fonts"
+    }
+  ],
+  "adobe_font_faces": [
+    {
+      "family": "acumin-pro",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "acumin-pro",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "italic",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    }
+  ],
+  "text_spacing_override": {
+    "width": 390,
+    "scroll": 390,
+    "text_clips": [],
+    "campaign_logo_copy_overlap": false,
+    "deck_heading_folio_overlap": false,
+    "story_quote_credit_overlap": false
+  },
+  "blocked-fonts_font_faces": [],
+  "date": "2026-12-02",
+  "version": "1.2-candidate",
+  "verification_scope": "Six viewport widths with explicitly loaded Adobe faces and blocked-font fallback; text clipping, selected element collisions, page overflow and 390 px text-spacing override. All checks apply to this exact copy revision."
+}

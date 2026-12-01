@@ -1,0 +1,54 @@
+{
+  "version": "1.0-candidate",
+  "date": "2026-12-02",
+  "direction": "The Athlete's Archive",
+  "canonical_standard": "https://github.com/gameonc/LacVault/blob/main/06-Content/CLD%20Design%20Bible.md",
+  "font_project": {
+    "id": "oqu7htv",
+    "name": "PROOVD \u2014 Editorial System v1",
+    "css": "https://use.typekit.net/oqu7htv.css",
+    "faces": [
+      "ivypresto-display 400 normal",
+      "ivypresto-display 400 italic",
+      "acumin-pro 400 normal",
+      "acumin-pro 600 normal"
+    ],
+    "delivery": "Adobe-hosted embed; no font binaries in this repository",
+    "observed_font_display": "auto",
+    "account_responsibility": "Connected Adobe account; ongoing responsible owner to be maintained in the private asset register"
+  },
+  "assets": [
+    {
+      "name": "Linked-O PROOVD wordmark",
+      "source": "Recovered existing PROOVD white/gold raster artwork, dated 2026-11-13",
+      "source_sha256": "a132feeba6aa3a98b6f72f1699790fb099973f438571c1ae92d44de3d10fbab0",
+      "dimensions": [
+        1280,
+        1280
+      ],
+      "kind": "existing raster identity artwork",
+      "treatment": "Unchanged PNG bytes embedded; CSS presentation/crop preserves the wordmark",
+      "status": "Existing recovered mark, retained for this candidate; vector source not established"
+    },
+    {
+      "name": "Jersey 25 locker concept",
+      "source": "Existing embedded concept from the PROOVD homepage",
+      "source_sha256": "0c71e8752520531a95e973e4c117f0169ecd6f93ad9a9b6c8144e8a568d0bd2b",
+      "dimensions": [
+        1344,
+        752
+      ],
+      "kind": "AI-generated concept",
+      "treatment": "Unchanged JPEG bytes embedded with CSS framing and text-protection overlay",
+      "status": "Clearly labeled illustrative concept; not inventory, evidence, or a real offered item"
+    },
+    {
+      "name": "Record study",
+      "source": "Original HTML/CSS typography and draft copy created in this design session",
+      "kind": "illustrative layout",
+      "status": "DEMO-001 only; evidence/ownership remain explicitly unestablished"
+    }
+  ],
+  "external_reference_assets": "Linked and described in the Bible; no competitor photographs or page designs copied into this implementation",
+  "release_status": "DRAFT; existing prototype review branch; no production deploy"
+}

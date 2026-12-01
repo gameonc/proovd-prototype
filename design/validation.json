@@ -1,0 +1,114 @@
+{
+  "environment": "local Chromium; static design prototype; no production traffic",
+  "url": "http://localhost:8765/home/",
+  "checks": [
+    {
+      "name": "layout-1440",
+      "result": "pass",
+      "horizontal_scroll": false
+    },
+    {
+      "name": "layout-768",
+      "result": "pass",
+      "horizontal_scroll": false
+    },
+    {
+      "name": "layout-390",
+      "result": "pass",
+      "horizontal_scroll": false
+    },
+    {
+      "name": "layout-360",
+      "result": "pass",
+      "horizontal_scroll": false
+    },
+    {
+      "name": "layout-320",
+      "result": "pass",
+      "horizontal_scroll": false
+    },
+    {
+      "name": "dialog-open-escape-focus-return",
+      "result": "pass"
+    },
+    {
+      "name": "mobile-navigation-open-anchor-close",
+      "result": "pass"
+    },
+    {
+      "name": "mobile-menu-resize-reset",
+      "result": "pass"
+    },
+    {
+      "name": "faq-disclosure",
+      "result": "pass"
+    },
+    {
+      "name": "font-failure-fallback-and-reduced-motion",
+      "result": "pass"
+    },
+    {
+      "name": "keyboard-skip-link",
+      "result": "pass"
+    },
+    {
+      "name": "no-js-mobile-nav-and-record-disclosure",
+      "result": "pass"
+    }
+  ],
+  "network_note": "Managed proxy configured; bundled Chromium internal-CA exception in test context only. Adobe CSS separately verified via urllib TLS.",
+  "font_state": "ready",
+  "fonts": [
+    {
+      "family": "acumin-pro",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "acumin-pro",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "italic",
+      "status": "loaded"
+    },
+    {
+      "family": "ivypresto-display",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+    }
+  ],
+  "browser_version": "158.0.8127.0",
+  "axe_desktop": {
+    "version": "4.14.1",
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  "axe_mobile": {
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  "page_errors": [],
+  "source_sha256": "fc99b446471257c673bbfd7af1252cfc37a7ca6feef76071a2e09a53c87ebc24",
+  "date": "2026-12-02",
+  "timezone": "Asia/Jakarta",
+  "manual_review": {
+    "scope": "Desktop/mobile homepage, both record-dialog layouts, application board",
+    "fixes": [
+      "Added reliable dark backing to the desktop concept caption",
+      "Strengthened the mobile image scrim where the small gold eyebrow begins"
+    ],
+    "result": "No additional visible blocking issues in inspected renders; not full accessibility conformance"
+  },
+  "release_status": "DRAFT; no production deployment"
+}

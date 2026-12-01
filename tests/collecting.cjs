@@ -1,48 +1,78 @@
-const {chromium}=require('playwright');
-const http=require('node:http'),fs=require('node:fs'),assert=require('node:assert/strict');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'));
-(async()=>{
- const server=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end(html)}).listen(0,'127.0.0.1');await new Promise(r=>server.on('listening',r));
- const origin=`http://127.0.0.1:${server.address().port}`;
- let browser;
- try { browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})}); } catch(e) { server.close(); throw e; }
- try{
- for(const viewport of [{width:390,height:844},{width:360,height:740},{width:1440,height:1000}]){
- const p=await browser.newPage({viewport,reducedMotion:'reduce'});const errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
- const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('proovd-demo-v4-tag-first')));
- const click=async s=>{await p.locator(s).click();};
- await p.goto(origin+'/#r/PRV-0001');await click('#holoNext');
- assert.equal((await state()).bought,false);assert.equal((await state()).earnings.primary,0);
- await p.evaluate(()=>location.hash='#r/PRV-0001');await click('#holoNext');assert.equal((await state()).timeline.length,1);
- await click('[data-go="fan:drop"]');await click('[data-go="fan:checkout"]');await click('#createDemoWallet');await click('#pay');
- await p.locator('#deliverPrimary').waitFor();assert.equal((await state()).earnings.primary,0);
- await click('#deliverPrimary');await click('#scanBtn');await p.locator('#acceptPrimary').waitFor();
- assert.equal((await state()).scanned,false);assert.equal((await state()).earnings.primary,0);
- await click('#acceptPrimary');await click('#holoNext');assert.equal((await state()).scanned,true);assert.equal((await state()).earnings.primary,525);
- await click('[data-go="fan:resell"]');await click('#list');
- assert.equal((await state()).resaleStage,'review');assert.equal((await state()).resold,false);
- await click('#cancelHandoff');assert.equal((await state()).resaleStage,'none');assert.equal((await state()).earnings.royalty,0);
- await click('[data-go="fan:record"]');await click('[data-go="fan:resell"]');await click('#list');
- for(const expected of ['review','approved','transit','delivered']){
-  assert.equal((await state()).resaleStage,expected);
-  assert.equal((await state()).resold,false);assert.equal((await state()).earnings.royalty,0);assert.equal((await state()).timeline.length,2);
-  await click('#holdHandoff');assert.equal((await state()).resaleStage,'disputed');
-  await p.reload();assert.equal((await state()).resaleStage,'disputed');assert.equal(await p.locator('#advanceHandoff').count(),0);
-  await click('#resolveHandoff');assert.equal((await state()).resaleStage,expected);
-  // Public scans, including while in transit, must not alter purchase/payout/ownership.
-  const before=await state();await p.evaluate(()=>location.hash='#r/PRV-0001');await click('#holoNext');const after=await state();
-  assert.deepEqual(after.earnings,before.earnings);assert.deepEqual(after.timeline,before.timeline);assert.equal(after.resaleStage,expected);
-  await p.locator('[data-tab="collection"]').click();await click('[data-go="fan:record"]');await click('[data-go="fan:resell"]');
-  assert.equal(await p.locator('.chips').count(),0);
-  await click('#advanceHandoff');
- }
- assert.equal((await state()).resold,true);assert.equal((await state()).earnings.royalty,60);assert.equal((await state()).timeline.length,3);
- await p.reload();assert.equal((await state()).earnings.royalty,60);
- assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
- if(viewport.width===390)await p.screenshot({path:'/tmp/proovd-tag-first-complete.png'});
- await click('#restartBtn');assert.equal((await state()).resold,false);assert.equal((await state()).earnings.royalty,0);
- assert.deepEqual(errors,[]);await p.close();console.log(`PASS ${viewport.width}x${viewport.height}: purchase, read-only QR, cancelled resale, every dispute stage/reload/resume, delivery settlement, reset`);
- }
- } finally{await browser.close();await new Promise(r=>server.close(r));}
+'use strict';
+const { chromium } = require('playwright');
+const http = require('node:http'), fs = require('node:fs'), assert = require('node:assert/strict');
+const path = require('node:path');
+const html = fs.readFileSync(path.join(__dirname, '../index.html'));
+const key = 'proovd-demo-v5-vaulted';
+const read = p => p.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+const click = (p, action) => p.locator(`[data-action="${action}"]:visible`).first().click();
+const close = async p => { await click(p, 'close'); await p.waitForFunction(() => !document.querySelector('#dialog').open && !document.querySelector('#dialog').children.length); };
+const domain = s => ({ generation:s.generation, revision:s.revision, owner:s.owner, token:s.token, custody:s.custody, payment:s.payment, transfer:s.transfer, redemption:s.redemption, events:s.events });
+const collect = async p => {
+  await click(p, 'checkout'); await click(p, 'account'); await click(p, 'pay');
+  await p.waitForFunction(k => JSON.parse(localStorage.getItem(k)).token === 'active', key);
+  await p.locator('#dialog[open]').waitFor(); await close(p);
+};
+(async () => {
+  const server = http.createServer((req,res) => { res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html); }).listen(0,'127.0.0.1');
+  await new Promise(r => server.on('listening',r));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let browser;
+  try {
+    browser = await chromium.launch({ headless:true, args:['--no-sandbox','--disable-dev-shm-usage'], ...(process.env.CHROMIUM_PATH ? { executablePath:process.env.CHROMIUM_PATH } : {}) });
+    for (const viewport of [{width:320,height:720},{width:390,height:844},{width:768,height:1024},{width:1440,height:1000}]) {
+      const context = await browser.newContext({viewport,reducedMotion:'reduce'});
+      await context.route('**/*',r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
+      const p = await context.newPage(), errors=[];
+      p.on('pageerror', e => errors.push(e.message));
+      await p.goto(origin);
+      const initial = domain(await read(p));
+      await p.goto(origin+'/#r/PRV-0001');
+      assert.deepEqual(domain(await read(p)),initial,'public link must not change domain state');
+      await p.evaluate(() => history.replaceState(null,'',location.pathname));
+      await p.locator('[data-nav="discover"]').click();
+      await click(p,'intake'); await click(p,'intake-flag'); await click(p,'discover');
+      assert.equal(await p.locator('[data-action="checkout"]').isDisabled(),true);
+      await click(p,'intake'); await click(p,'intake-pass'); await click(p,'discover');
+      await click(p,'checkout');assert.equal(await p.locator('[data-action="pay"]').isDisabled(),true);
+      await click(p,'account');await p.locator('summary').click();await click(p,'pay-fail');
+      await p.waitForFunction(k => JSON.parse(localStorage.getItem(k)).payment==='failed',key);
+      assert.equal((await read(p)).owner,null);assert.equal((await read(p)).token,'none');
+      await click(p,'pay');await p.reload();
+      assert.equal((await read(p)).owner,null);assert.equal((await read(p)).payment,'pending');
+      await click(p,'resume');await p.waitForFunction(k => JSON.parse(localStorage.getItem(k)).token==='active',key);await p.locator('#dialog[open]').waitFor();await close(p);
+      assert.equal((await read(p)).custody,'vaulted');
+      await click(p,'transfer');await click(p,'transfer-request');assert.equal((await read(p)).owner,'you');
+      await click(p,'transfer-cancel');assert.equal((await read(p)).token,'active');
+      await click(p,'transfer');await click(p,'transfer-request');await click(p,'recipient-view');
+      assert.equal((await read(p)).owner,'you');await click(p,'transfer-accept');await close(p);
+      assert.equal((await read(p)).owner,'alex');assert.equal((await read(p)).custody,'vaulted');
+      await click(p,'you-view');assert.equal(await p.locator('[data-action="redeem"]').count(),0);
+      await click(p,'holder-view');await click(p,'redeem');await click(p,'redeem-request');assert.equal((await read(p)).token,'locked');
+      await click(p,'vault-view');await click(p,'seal-flag');await p.reload();assert.equal((await read(p)).redemption,'review');
+      await click(p,'owner-view');await click(p,'redeem-cancel');assert.equal((await read(p)).token,'active');
+      await click(p,'redeem');await click(p,'redeem-request');await click(p,'vault-view');await click(p,'seal-pass');
+      assert.equal((await read(p)).custody,'vaulted');assert.equal((await read(p)).token,'locked');
+      await click(p,'retire');assert.equal((await read(p)).token,'retired');assert.equal((await read(p)).custody,'vaulted');
+      await click(p,'ship');assert.equal((await read(p)).custody,'in_transit');await click(p,'deliver');
+      assert.equal((await read(p)).redemption,'fulfilled');assert.equal((await read(p)).token,'retired');
+      const beforeRecord=domain(await read(p));await p.locator('[data-nav="record"]').click();assert.deepEqual(domain(await read(p)),beforeRecord);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth>innerWidth),false);
+      await click(p,'reset');await close(p);assert.equal((await read(p)).redemption,'fulfilled');
+      await click(p,'reset');await click(p,'reset-confirm');await p.waitForFunction(() => !document.querySelector('#dialog').children.length);
+      assert.equal((await read(p)).owner,null);assert.notEqual((await read(p)).generation,initial.generation);
+      assert.deepEqual(errors,[]);await context.close();
+      console.log(`PASS ${viewport.width}x${viewport.height}: public record, intake hold, failed payment, pending refresh, collection, recipient transfer, redemption hold/cancel, retire-before-ship, delivery, restart`);
+    }
+    const c = await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    await c.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+    const a=await c.newPage();await a.goto(origin);await collect(a);await click(a,'activity');
+    const b=await c.newPage();await b.goto(origin);await click(b,'transfer');await click(b,'transfer-request');await click(b,'recipient-view');await click(b,'transfer-accept');await close(b);
+    const transferred=await read(b);await close(a);await a.locator('[data-nav="discover"]').click();
+    assert.equal((await read(a)).owner,'alex');assert.equal((await read(a)).revision,transferred.revision);
+    await click(a,'activity');await click(b,'reset');await click(b,'reset-confirm');await b.waitForFunction(()=>!document.querySelector('#dialog').children.length);
+    const reset=await read(b);await close(a);await a.locator('[data-nav="discover"]').click();
+    assert.equal((await read(a)).owner,null);assert.equal((await read(a)).generation,reset.generation);
+    await c.close();console.log('PASS stale modal tab cannot overwrite transfer or resurrect a reset collection');
+  } finally { if(browser)await browser.close();await new Promise(r=>server.close(r)); }
 })().catch(e=>{console.error(e);process.exitCode=1});

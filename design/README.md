@@ -1,5 +1,12 @@
 # PROOVD — The Athlete's Archive
 
+## Interactive collecting demo — 2026-12-02
+
+The existing `../index.html` now applies this design system to the whole-item target: public story → sample account/payment → token in a demo wallet while the jersey stays vaulted → recipient-accepted transfer or controlled physical redemption. All actions are simulated. The real linked-ring mark and original concept image are reused; Adobe kit `oqu7htv` is unchanged.
+
+See [the collecting demo contract](../docs/COLLECTING-PILOT.md), [the demo audit](DEMO-AUDIT.md) and [source-matched validation](demo-validation.json). The old November shipped-item journey is historical. The homepage and its existing routes were preserved.
+
+
 **Date:** 2026-12-02. **Status:** `1.2-candidate`, on the existing draft design branch. This is a marketing and record-presentation prototype, not a production launch or a commerce implementation.
 
 The founder's December 2 target is tokenized ownership of whole memorabilia items, with the player's story and documented provenance. This copy revision explains one item / one token, a phone wallet, supported vaulted transfer, and physical redemption while preserving the audited visual system. Those services remain planned; the implementation here is a static marketing and record-presentation prototype.

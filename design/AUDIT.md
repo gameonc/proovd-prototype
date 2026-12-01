@@ -1,5 +1,12 @@
 > Historical audit of candidate v1.1. Candidate v1.2 changes the copy to the founder's whole-item tokenized ownership target. Its fresh `validation.json`, `board-validation.json`, and `share-and-token-validation.json` cover that exact revision. The original v1.1 source and receipts remain in commit `db038391c06edf291759f492bcb2d22235af808b`.
 
+## Whole-item demo audit — 2026-12-02
+
+A later founder request extended the new design into the existing collecting demo. The initial implementation's shipped-item ownership flow and authentication claims were replaced with an explicitly simulated vaulted ownership, transfer and redemption journey. The independent audit found and reproduced a stale-tab ownership overwrite; generation/revision synchronization and modal-close refresh corrected it, including reset resurrection. A missing arrow glyph and portrait crop were also corrected.
+
+Full details and exact tested/final source hashes: [DEMO-AUDIT.md](DEMO-AUDIT.md) and [demo-validation.json](demo-validation.json). These results apply to the browser simulation only. The earlier homepage, board and Bible audit below remains a historical record of those deliverables.
+
+
 # PROOVD design audit — 2026-12-02
 
 ## Verdict

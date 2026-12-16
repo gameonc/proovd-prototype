@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Jakarta",
+  "environment": "Local Chromium 158.0.8127.0; browser simulation; no provider or production effects",
+  "final_source_sha256": "19a7987ff164e8d6d01a3015d680f33e9d65aafeb13d6e339be8a2c0670f0278",
+  "independent_full_journeys": {
+    "source_sha256": "713be194742c7948aa3b53d7b6b80f4b9a36459552da4e1a025ec45816d1d2db",
+    "cases": [
+      {
+        "width": 320,
+        "height": 720,
+        "font_mode": "fallback",
+        "checks": [
+          "fresh-discover",
+          "tap-dialog",
+          "record-details",
+          "record-custody",
+          "intake-hold",
+          "payment-failed",
+          "payment-pending-reload",
+          "collected",
+          "transfer-pending",
+          "recipient-wallet",
+          "seal-review",
+          "retired-before-ship",
+          "fulfilled",
+          "redeemed-public-record",
+          "restart"
+        ],
+        "axe": {
+          "discover": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "token-dialog": {
+            "violations": [],
+            "incomplete": [
+              "color-contrast"
+            ]
+          },
+          "collection": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "fulfilled": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          }
+        },
+        "result": "pass",
+        "page_errors": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "font_mode": "Adobe",
+        "checks": [
+          "fresh-discover",
+          "tap-dialog",
+          "record-details",
+          "record-custody",
+          "intake-hold",
+          "payment-failed",
+          "payment-pending-reload",
+          "collected",
+          "transfer-pending",
+          "recipient-wallet",
+          "seal-review",
+          "retired-before-ship",
+          "fulfilled",
+          "redeemed-public-record",
+          "restart"
+        ],
+        "axe": {
+          "discover": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "token-dialog": {
+            "violations": [],
+            "incomplete": [
+              "color-contrast"
+            ]
+          },
+          "collection": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "fulfilled": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          }
+        },
+        "result": "pass",
+        "page_errors": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "font_mode": "fallback",
+        "checks": [
+          "fresh-discover",
+          "tap-dialog",
+          "record-details",
+          "record-custody",
+          "intake-hold",
+          "payment-failed",
+          "payment-pending-reload",
+          "collected",
+          "transfer-pending",
+          "recipient-wallet",
+          "seal-review",
+          "retired-before-ship",
+          "fulfilled",
+          "redeemed-public-record",
+          "restart"
+        ],
+        "axe": {
+          "discover": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "token-dialog": {
+            "violations": [],
+            "incomplete": [
+              "color-contrast"
+            ]
+          },
+          "collection": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "fulfilled": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          }
+        },
+        "result": "pass",
+        "page_errors": []
+      },
+      {
+        "width": 1440,
+        "height": 1000,
+        "font_mode": "Adobe",
+        "checks": [
+          "fresh-discover",
+          "tap-dialog",
+          "record-details",
+          "record-custody",
+          "intake-hold",
+          "payment-failed",
+          "payment-pending-reload",
+          "collected",
+          "transfer-pending",
+          "recipient-wallet",
+          "seal-review",
+          "retired-before-ship",
+          "fulfilled",
+          "redeemed-public-record",
+          "restart"
+        ],
+        "axe": {
+          "discover": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "token-dialog": {
+            "violations": [],
+            "incomplete": [
+              "color-contrast"
+            ]
+          },
+          "collection": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          },
+          "fulfilled": {
+            "violations": [],
+            "incomplete": [
+              "aria-prohibited-attr",
+              "color-contrast"
+            ]
+          }
+        },
+        "result": "pass",
+        "page_errors": []
+      }
+    ],
+    "findings": [],
+    "browser": "158.0.8127.0"
+  },
+  "stale_tab_regressions": {
+    "source_sha256": "713be194742c7948aa3b53d7b6b80f4b9a36459552da4e1a025ec45816d1d2db",
+    "before": {
+      "owner": "alex",
+      "token": "active",
+      "revision": 6,
+      "screen": "collection"
+    },
+    "after": {
+      "owner": "alex",
+      "token": "active",
+      "revision": 6,
+      "screen": "discover"
+    },
+    "result": "pass",
+    "reset": {
+      "before_owner": null,
+      "after_owner": null,
+      "old_generation": "demo-mx57iqpy-66vuy7yq73",
+      "reset_generation": "demo-mx57it94-r5b9usspex",
+      "final_generation": "demo-mx57it94-r5b9usspex",
+      "result": "pass"
+    }
+  },
+  "final_scoped_visual_followup": {
+    "source_sha256": "19a7987ff164e8d6d01a3015d680f33e9d65aafeb13d6e339be8a2c0670f0278",
+    "scope": "SVG/crop visual patch; full lifecycle unchanged from713be194; scoped browser checks only",
+    "checks": [
+      "final-discover-390-Adobe",
+      "final-holo-front-390",
+      "normal-motion-pointer-tilt",
+      "final-holo-back-390",
+      "all-record-tab-arrow-Home-End-keys",
+      "final-wallet-390-SVG-present",
+      "final-discover-1440-Adobe"
+    ],
+    "page_errors": [],
+    "fonts": [
+      {
+        "family": "acumin-pro",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "acumin-pro",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "ivypresto-display",
+        "weight": "400",
+        "style": "italic",
+        "status": "loaded"
+      },
+      {
+        "family": "ivypresto-display",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "result": "pass"
+  },
+  "state_regressions": {
+    "command": "node tests/state-transitions.cjs",
+    "pass": 13,
+    "fail": 0
+  },
+  "limits": [
+    "No live payment, wallet, chain, NFC, custody, carrier or production deployment exercised",
+    "Browser storage is not a transactional production authority",
+    "Automated axe checks are scoped, not full accessibility certification",
+    "Under-two-second NFC target is not measured"
+  ],
+  "maintained_browser_regressions": {
+    "command": "CHROMIUM_PATH=/tmp/chromium node tests/collecting.cjs",
+    "source_sha256": "19a7987ff164e8d6d01a3015d680f33e9d65aafeb13d6e339be8a2c0670f0278",
+    "viewports": [
+      "320x720",
+      "390x844",
+      "768x1024",
+      "1440x1000"
+    ],
+    "external_requests": "blocked",
+    "reduced_motion": true,
+    "full_journeys": "pass",
+    "stale_modal_transfer": "pass",
+    "reset_generation": "pass"
+  }
+}

@@ -1,3 +1,9 @@
+# Historical prototype — superseded on 2026-12-02
+
+The November shipped-item model below is retained for history. The current founder target is whole-item tokenized ownership with custody and redemption. The current implemented **browser simulation** is described in [docs/COLLECTING-PILOT.md](docs/COLLECTING-PILOT.md); no real payments, vault custody or blockchain issuance are asserted. Do not use the old flow or economics below as the current product contract.
+
+---
+
 # PROOVD tag-first pilot
 Decision recorded November 13, 2026. State: BUILDING.
 
@@ -73,3 +79,4 @@ This implementation extends PR #2; it does not replace Claude's visual work. The
 ## Preview verification
 Preview: https://proovd-tag-first-preview.clalanne.workers.dev/
 Manually exercised in the cloud browser: public record, sample account, purchase, delivery, tag check, explicit acceptance, resale review, dispute/reload/resolution, shipping, delivery, buyer acceptance and final payout breakdown. That browser pass supplements the handler tests; the automated multi-viewport suite still has not run in this environment.
+

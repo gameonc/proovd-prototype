@@ -15,6 +15,17 @@
   --text-inverse-secondary: #b7b7ad;
   --accent-text: #756037;
   --accent-inverse: #c9ad65;
+  /* Proof accent (locked 2026-12-16). Gold = the brand; Volt = the proof.
+     Volt marks only what is real, verified or limited: the primary CTA, verified check,
+     NFC tap icon, "1 of N" tag, selected state, underline or dot. About 5% of any surface.
+     Never a full background; text on it is always #0a0a0a. */
+  --proof: #d4ff00;
+  --proof-hover: #e4ff5c;
+  --proof-text: #0a0a0a;
+  /* Reserved, not for marketing pages:
+     --state-scan-success (in-app scan success only) and --state-live (drop countdown, LIVE, sold-out). */
+  --state-scan-success: #00e5ff;
+  --state-live: #ff4d00;
   --border-subtle: #b9b9af;
   --border-control: #66665e;
   --action-bg: #090a08;

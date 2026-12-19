@@ -47,7 +47,7 @@ test('failed payment leaves no holder or token and retry creates only one issuan
     assert.equal(s.owner, null);
     assert.equal(s.token, 'none');
     s = step(s, 'PAY_BEGIN', 'PAY_CONFIRM', 'ISSUE_CONFIRM');
-    assert.equal(s.events.filter(e => e.title === 'Demo token issued to you').length, 1);
+    assert.equal(s.events.filter(e => e.title === 'Ownership record issued to you').length, 1);
     assert.throws(() => reduce(s, 'PAY_BEGIN'));
     assert.throws(() => reduce(s, 'ISSUE_CONFIRM'));
 });
